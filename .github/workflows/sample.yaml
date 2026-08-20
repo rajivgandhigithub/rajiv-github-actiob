@@ -1,0 +1,18 @@
+name: Test Runner
+
+on:
+  workflow_dispatch:   # allows manual trigger from Actions tab
+
+jobs:
+  build:
+    runs-on: self-hosted
+    labels: [rajiv-github-actiob]   # must match your RunnerDeployment label
+    steps:
+      - name: Print greeting
+        run: echo "Hello Rajiv, this job is running on your Minikube runner!"
+
+      - name: Show environment
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Home directory: $HOME"
+          echo "Current working directory: $(pwd)"
